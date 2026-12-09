@@ -33,6 +33,12 @@ data:
 
     [BOSCO]
     enabled = False
+    {{- if include "osg-hosted-ce.kubernetes" . }}
+
+    # Glideins run as pods; osg-configure has no local batch system to set up.
+    [Kubernetes]
+    enabled = True
+    {{- end }}
 
     [Storage]
     grid_dir = {{ .Values.RemoteCluster.GridDir }}
